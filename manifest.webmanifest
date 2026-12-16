@@ -1,0 +1,16 @@
+{
+  "name": "Canoas 51 (Beta)",
+  "short_name": "Canoas 51",
+  "description": "Jogo de corrida em mundo aberto na cidade de Canoas — protótipo beta.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0a0b12",
+  "theme_color": "#0a0b12",
+  "lang": "pt-BR",
+  "icons": [
+    {"src": "assets/icon/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

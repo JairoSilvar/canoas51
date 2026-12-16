@@ -1,0 +1,46 @@
+/* Vértice Canoas v8.2 — live city backdrop and compact premium menu. */
+#home.scr{padding:clamp(18px,3.6vw,58px);align-content:center;background:linear-gradient(93deg,#071016fa 0%,#08141be8 29%,#07151c8e 48%,#07151c0a 78%),linear-gradient(0deg,#071016bd,transparent 35%);}
+#home .logo{font-size:clamp(42px,5.7vw,84px);line-height:.84;letter-spacing:.015em;text-shadow:0 4px 26px #07131b80;max-width:720px}
+#home .logo #brandN{color:#f5f9f7;font-size:.72em;letter-spacing:.065em}
+#home .logo #brandT{color:#68e4ba;font-size:1.33em;letter-spacing:.01em}
+#home .sub{color:#b6c7cc;margin:14px 0 20px;letter-spacing:.16em;font-size:12px}
+#home .hmenu{width:min(440px,90vw);gap:9px;margin-top:5px}
+#home .mtile{border-radius:10px;border:1px solid #ffffff22;background:#11262fe3;box-shadow:0 4px 22px #0003;padding:12px 16px}
+#home .mtile.big{color:#071e20;background:linear-gradient(120deg,#76e6bf,#3eaa98);border-color:#9af4d2a0;box-shadow:0 6px 27px #35bc9c3b;padding:17px 18px}
+#home .mtile.big b{font-size:36px}#home .mtile b{font-size:30px}
+#home .mtile small{font-size:13px;max-width:65%;opacity:.90}
+#home .mtile.big i{background:#071d22;color:#fff;border-radius:7px;font-size:17px;padding:10px 13px;box-shadow:none}
+#home .mtile.big i::before{border-left-color:#7ee7bd;border-left-width:9px;border-top-width:6px;border-bottom-width:6px}
+#home .mtag{opacity:.70;font-size:10px}
+#home .msm{background:#11252ee8;border-color:#ffffff22;border-radius:9px;padding:10px 9px}
+#home .msm b{font-size:20px}#home .msm small{font-size:10px;color:#cad6d8}
+#home #careerStrip{margin:2px 0;background:#10222ee3;border-color:#ffffff22;border-radius:9px;padding:9px 12px}
+#home .mchips{gap:6px}#home .mchip{border-radius:6px;background:#101e27ef;border-color:#ffffff26;padding:7px 10px}
+#home .mchip.on{background:#e791be;color:#101217}#home .mchip.tod.on{background:#eac372;color:#17201c}
+#home .note{font-size:11px;line-height:1.4;color:#c1cecf;opacity:.88}
+#home .carTag{padding:13px 17px;border-right:3px solid #69dfb7;background:linear-gradient(90deg,transparent,#07151cd9);right:clamp(18px,3vw,48px);bottom:clamp(18px,3vw,48px)}
+#home .carTag b{font-size:35px}.v81version{font:800 12px Barlow,sans-serif;letter-spacing:.16em;color:#7be7c3!important;opacity:1!important}
+#home button:focus-visible{outline:2px solid #ffd38c;outline-offset:3px}
+#v81Perf{padding:8px;color:#9fe7cc;border:1px solid #ffffff20;border-radius:5px}
+@media(max-height:630px) and (orientation:landscape){
+ #home.scr{padding:12px 20px;align-content:center}
+ #home .logo{font-size:38px}
+ #home .sub{font-size:10px;margin:5px 0 8px}
+ #home .hmenu{width:min(390px,57vw);gap:5px;margin-top:2px}
+ #home .mtile{padding:6px 10px}
+ #home .mtile.big{padding:8px 12px}
+ #home .mtile.big b{font-size:28px}
+ #home .mtile b{font-size:23px;margin:2px 0}
+ #home .mtile small{font-size:10px}
+ #home .mtile.big i{font-size:13px;padding:7px 8px}
+ #home .msm{padding:5px 6px}#home .msm b{font-size:16px}
+ #home #careerStrip{padding:5px 8px;margin:1px 0}
+ #home .mchip{padding:4px 7px;font-size:10px}
+ #home .note{display:none}
+ #home .carTag b{font-size:22px}
+}
+@media(max-width:540px) and (orientation:portrait){
+ #home.scr{align-content:end;padding:22px 16px 18px;background:linear-gradient(0deg,#071016 0%,#071016f0 46%,#07151c10 100%)}
+ #home .hmenu{width:100%}#home .logo{font-size:50px}#home .carTag{display:none}
+ #home .mtile.big b{font-size:30px}#home .sub{margin:10px 0}
+}

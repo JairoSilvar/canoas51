@@ -1,0 +1,42 @@
+[
+  {
+    "name": "man",
+    "file": "man.bin",
+    "vertices": 3967,
+    "triangles": 1851,
+    "walkFrames": 12,
+    "idleFrames": 4
+  },
+  {
+    "name": "woman1",
+    "file": "woman1.bin",
+    "vertices": 12968,
+    "triangles": 6424,
+    "walkFrames": 12,
+    "idleFrames": 4
+  },
+  {
+    "name": "woman2",
+    "file": "woman2.bin",
+    "vertices": 12296,
+    "triangles": 6108,
+    "walkFrames": 12,
+    "idleFrames": 4
+  },
+  {
+    "name": "woman3",
+    "file": "woman3.bin",
+    "vertices": 5724,
+    "triangles": 1908,
+    "walkFrames": 12,
+    "idleFrames": 4
+  },
+  {
+    "name": "worker",
+    "file": "worker.bin",
+    "vertices": 10534,
+    "triangles": 5240,
+    "walkFrames": 12,
+    "idleFrames": 4
+  }
+]
