@@ -1,0 +1,24 @@
+CANOAS 51 — recursos de terceiros (todos de uso livre)
+
+v10.4 (baixados por Jairo em 17/12/2026):
+- ambientCG (ambientcg.com) — Asphalt031 e Concrete049, versão 1K-JPG. Licença CC0 1.0.
+  Arquivos no jogo: assets/tex/acg_asphalt031_*.jpg, assets/tex/acg_concrete049_*.jpg
+- Poly Haven (polyhaven.com) — HDRI "Kloofendal 48d Partly Cloudy (Pure Sky)", 1K. Licença CC0.
+  Arquivo no jogo: assets/hdri/ceu_dia_kloofendal_1k.hdr
+- Kenney (www.kenney.nl) — Car Kit 3.1: firetruck e delivery. Licença CC0 1.0.
+  Embutidos em assets/kenney/kenney_vehicles.json
+- Baixados e guardados para próximas versões: ambientCG Asphalt033, Road007, Road012A.
+
+v10.5:
+- Kenney (www.kenney.nl) — City Kit (Roads): construction-cone, construction-barrier, construction-light,
+  road-sign-warning. Licença CC0 1.0. Arquivos em assets/kenney/obras/
+
+Já existentes antes da v10.4: texturas e céus Poly Haven (CC0), Kenney Car Kit (CC0),
+carro-conceito Khronos glTF Sample Assets (CC-BY 4.0).
+
+v10.7:
+- hls.js 1.5.17 (versão light) — Dailymotion e colaboradores, licença Apache 2.0 (vendor/hls/LICENSE).
+  Usado só para tocar rádios que transmitem em HLS (Atlântida, Gaúcha).
+- Rádios da região: o jogo apenas toca a transmissão pública ao vivo de cada rádio, direto do servidor dela.
+  Os endereços vêm do diretório público Radio Browser (radio-browser.info) e foram conferidos em 18/12/2026.
+  Nomes e programação pertencem às próprias emissoras. A busca "Buscar outra rádio" usa a API pública do Radio Browser.

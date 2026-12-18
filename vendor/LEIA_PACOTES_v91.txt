@@ -1,0 +1,3 @@
+three-mesh-bvh 0.10.1 (MIT) — https://github.com/gkjohnson/three-mesh-bvh — baixado do npm em 17/12/2026
+nipplejs 1.0.4 (MIT) — https://github.com/yoannmoinet/nipplejs — baixado do npm em 17/12/2026
+Ainda não integrados ao jogo: ver RELATORIO_MERCADO_CANOAS_51.md, seção de plano técnico.
