@@ -1,9 +1,10 @@
 (()=>{
  const $=id=>document.getElementById(id),shots=[...document.querySelectorAll('.intro-shot')],card=[
-  ['CANOAS · RIO GRANDE DO SUL','Uma cidade.','BR-116, avenidas e bairros de Canoas.'],
-  ['CENTRO · PRAÇA DO AVIÃO','Histórias nas ruas.','Descubra os marcos da cidade.'],
-  ['TRÂNSITO · CANOAS','A cidade em movimento.','Motos, caminhões, ônibus e viaturas.'],
-  ['CANOAS 51','Escolha teu caminho.','Explore, corra e descubra Canoas.']
+  ['CENTRO · AV. GETÚLIO VARGAS','A cidade acende.','Neon, asfalto molhado e trânsito de madrugada.'],
+  ['CANOAS · RIO GRANDE DO SUL','Uma cidade de verdade.','Ruas, prédios e rios no mapa real de Canoas.'],
+  ['RIO GRAVATAÍ · BR-116','Do rio à rodovia.','Pôr do sol sobre a ponte, na divisa com Porto Alegre.'],
+  ['BAIRROS','Cada rua tem história.','Caixas d\'água, fios nos postes e gente na calçada.'],
+  ['CANOAS 51','Escolha teu caminho.','Racha noturno, eliminação, drift e rachas pela cidade.']
  ];
  const duration=3400;let index=0,elapsed=0,playing=false,last=0,timer=null,opening=false,booting=true;
  let release;window.__boot87=new Promise(r=>release=r);release();// v8.8: carrega o mundo 3D por trás da abertura

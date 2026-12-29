@@ -1,7 +1,7 @@
 // Vértice: Canoas — urban life, original procedural characters and a bounded sidewalk network.
 import * as THREE from './vendor/three/build/three.module.js';
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export const PED_LIMITS={low:18,mid:34,high:52};
+export const PED_LIMITS={low:20,mid:40,high:60};
 export const PED_RANGE={low:100,mid:145,high:175};
 export function pointInPoly(x,z,p){let inside=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside}
 export function segmentDistance(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1),0,1);return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)}
@@ -40,7 +40,7 @@ const HAIR=['#211a17','#473026','#282527','#99815c','#714d32'];
 // 8 mesh batches regardless of population; all characters and animations are original.
 export class CityLife {
  constructor(scene,max=52){
-  this.max=max;this.people=[];this.avatars=null;this.timer=0;this.anim=0;this.totalSpawn=0;this.yields=0;this.lastAlert=0;
+  this.max=max;this.honkAt=null;this.honked=0;this.dodges=0;this.people=[];this.avatars=null;this.timer=0;this.anim=0;this.totalSpawn=0;this.yields=0;this.lastAlert=0;
   this.group=new THREE.Group();this.group.name='Urban pedestrians';scene.add(this.group);
   const mat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.92});
   const sphere=new THREE.SphereGeometry(1,9,7),capsule=new THREE.CapsuleGeometry(.5,.65,3,7),box=new THREE.BoxGeometry(1,1,1);
@@ -48,6 +48,7 @@ export class CityLife {
   this.parts={torso:add('Shirts',capsule),hip:add('Hips',capsule),head:add('Heads',sphere),hair:add('Hair',sphere),leg:add('Legs',capsule,max*2),arm:add('Arms',capsule,max*2),shoe:add('Shoes',box,max*2),bag:add('Bags',box,max)};
   this.o=new THREE.Object3D();this.color=new THREE.Color();this.tmp={};this.tmp2={};
  }
+ honk(x,z){this.honkAt=[x,z]}
  clear(){this.people.length=0;this.avatars?.clear();for(const m of Object.values(this.parts))m.count=0;this.timer=0}
  tick(dt,player,paths,limit,range,allowSpawn=true){
   this.anim+=dt;this.timer-=dt;this.lastAlert=Math.max(0,this.lastAlert-dt);
@@ -63,13 +64,19 @@ export class CityLife {
     }}
    }
   }
-  for(const p of this.people){const q=pathSample(p.path,p.d,this.tmp),dcar=Math.hypot(q.x-px,q.z-pz);p.x=q.x;p.y=q.y;p.z=q.z;
+  const cs=Math.abs(player.speed||0),hk=this.honkAt;this.honkAt=null;
+  for(const p of this.people){const q=pathSample(p.path,p.d,this.tmp),dcar=Math.hypot(q.x-px,q.z-pz);p.x=q.x;p.y=q.y;p.z=q.z;p.lat=p.lat||0;p.flee=Math.max(0,(p.flee||0)-dt);
+   // v10.15: buzina — quem está perto olha e apressa o passo para longe do carro
+   if(hk&&Math.hypot(q.x-hk[0],q.z-hk[1])<30&&Math.abs(py-q.y)<3){p.flee=rand(1.6,2.6);p.wait=0;const fw=pathSample(p.path,clamp(p.d+1,0,p.path.len),this.tmp2);const away=Math.hypot(fw.x-px,fw.z-pz)>dcar?1:-1;p.dir=away;this.honked++}
    const near=dcar<5.4&&Math.abs(py-q.y)<1.7;
    if(near&&p.react<=0){p.react=rand(1.2,2.2);this.yields++;if(dcar<3.5){const future=pathSample(p.path,clamp(p.d+p.dir*1.1,0,p.path.len),this.tmp2);if(Math.hypot(future.x-px,future.z-pz)<dcar)p.dir*=-1}}
+   // v10.15: carro rápido vindo perto — pulo para o lado (longe do carro) e corrida
+   if(dcar<7.5&&cs>3.5&&Math.abs(py-q.y)<1.7){const nx=Math.cos(q.head),nz=-Math.sin(q.head),sg=((q.x-px)*nx+(q.z-pz)*nz)>=0?1:-1;p.latT=sg*1.05;if(p.flee<.8){p.flee=1.4;this.dodges++}}
+   if(p.flee<=0)p.latT=0;p.lat+=((p.latT||0)-p.lat)*Math.min(1,dt*(p.flee>0?9:1.5));
    p.react=Math.max(0,p.react-dt);p.wait=Math.max(0,p.wait-dt);
-   const walk=p.react>0?(dcar<3.5?.55:0):p.wait>0?0:p.speed;
+   const walk=p.flee>0?2.5:p.react>0?(dcar<3.5?.55:0):p.wait>0?0:p.speed;
    p.d+=walk*dt*p.dir;if(p.d>=p.path.len){p.d=p.path.len;p.dir=-1;p.wait=Math.random()<.18?rand(.8,3):.2}else if(p.d<=0){p.d=0;p.dir=1;p.wait=.3}
-   pathSample(p.path,p.d,q);p.x=q.x;p.y=q.y;p.z=q.z;
+   pathSample(p.path,p.d,q);p.x=q.x+Math.cos(q.head)*p.lat;p.y=q.y;p.z=q.z-Math.sin(q.head)*p.lat;
    const target=p.react>0&&walk===0?Math.atan2(px-p.x,pz-p.z):q.head+(p.dir<0?Math.PI:0);const angle=Math.atan2(Math.sin(target-p.head),Math.cos(target-p.head));p.head+=angle*Math.min(1,dt*7);
    p.gait+=(Math.min(1,walk/1.1)-p.gait)*Math.min(1,dt*9);p.step+=walk*dt*7.1;
   }

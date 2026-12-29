@@ -22,3 +22,15 @@ v10.7:
 - Rádios da região: o jogo apenas toca a transmissão pública ao vivo de cada rádio, direto do servidor dela.
   Os endereços vêm do diretório público Radio Browser (radio-browser.info) e foram conferidos em 18/12/2026.
   Nomes e programação pertencem às próprias emissoras. A busca "Buscar outra rádio" usa a API pública do Radio Browser.
+
+
+[v10.14] Google Open Buildings 2.5D Temporal Dataset v1 (Google Research), retrato 2023-06-30, tiles do UTM 22S que cobrem Canoas. Licença CC BY 4.0 / ODbL 1.0. Usado: mediana da altura por célula de 7,5 m, convertida em andares, aplicada só a prédios com 3 andares ou mais. https://sites.research.google/gr/open-buildings/temporal/
+
+[v10.15] KayKit : City Builder Bits 1.0 (Kay Lousberg, www.kaylousberg.com), repositório github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0. Licença CC0 1.0. Usados: dumpster, firehydrant, bench, trash_A e citybits_texture.png, em assets/kaykit115/ (licença original em LICENSE_KayKit.txt).
+[v10.15] Referência visual (só técnica, nada copiado): Gloria Nights (nights.madebygloria.com), panorama distante de luzes no horizonte.
+
+[v10.16] Kenney Car Kit 3.1 (www.kenney.nl), CC0 1.0: sedan, suv, suv-luxury, truck, van, hatchback-sports (embutidos em assets/kenney/kenney_vehicles.json). Cópia obtida do espelho público github.com/Arslan12216775/kenney_car-kit, com o License.txt original do Kenney.
+[v10.16] Poly Haven, HDRI "Modern Buildings Night" (Greg Zaal), 1K, CC0 1.0: assets/hdri/noite_modern_buildings_night_1k.hdr, usado só no reflexo dos carros à noite.
+
+[v10.17] three.js r160, examples/jsm/objects/Water.js (MIT, autores do three.js; base de Slayvin, Lee Stemkoski e 29a.ch). Vendorizado em vendor/three/examples/jsm/objects/Water.js, pacote npm three@0.160.0.
+[v10.17] Rios: recorte próprio da foto aérea do GeoCanoas já usada no jogo (assets/agua117.json). Imagens da abertura, do carregamento e dos eventos: capturas do próprio jogo (assets/ui117/).

@@ -4,7 +4,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const HANDLING={
  arcade:{brake:19.5,lat:22.5,angle:.72,steer:28,yaw:24,grip:2.3,throttle:.89,drag:1.05},
  balanced:{brake:15.9,lat:17.5,angle:.65,steer:24,yaw:20,grip:1.9,throttle:.77,drag:1},
- sim:{brake:11.5,lat:10.6,angle:.55,steer:16,yaw:13,grip:1.25,throttle:.60,drag:.85}
+ sim:{brake:10.4,lat:10.6,angle:.55,steer:16,yaw:13,grip:1.25,throttle:.60,drag:.85}
 };
 export function steeringInput(current,target,dt,analog=false){const rate=analog?30:42;return current+clamp(target-current,-rate*dt,rate*dt)}
 export function driveStep84({fs,ls,yaw,steer,gas,brake,hand,autoBrake,nitro,racing,dt,maxv,acc,grip,turn,wheelbase,slope=0,mode='balanced',tune,reverse=false,steering=0}){

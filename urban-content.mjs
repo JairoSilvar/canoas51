@@ -9,8 +9,8 @@ export const CITY_PLACES=[
  {id:'biblioteca',poi:'Biblioteca Pública Municipal João Palma da Silva',name:'Biblioteca João Palma da Silva',district:'Centro',category:'Cultura',note:'Referência cultural junto ao núcleo histórico.'},
  {id:'rodoviaria',poi:'Estação Rodoviária de Canoas',name:'Estação Rodoviária',district:'Centro',category:'Mobilidade',note:'Ponto de conexão intermunicipal próximo à Praça do Avião.'},
  {id:'lasalle',poi:'Canoas / La Salle',name:'Estação Canoas / La Salle',district:'Centro',category:'Mobilidade',note:'Estação do Trensurb na área central.'},
- {id:'shopping',poi:'Canoas Shopping Center',name:'Canoas Shopping',district:'Canoas',category:'Comércio',note:'Polo comercial representado no mapa.'},
- {id:'parkshopping',poi:'ParkShopping Canoas',name:'ParkShopping Canoas',district:'Canoas',category:'Comércio',note:'Polo comercial junto à região do Capão do Corvo.'},
+ {id:'shopping',poi:'Shopping do Centro',name:'Shopping do Centro',district:'Canoas',category:'Comércio',note:'Polo comercial representado no mapa.'},
+ {id:'parkshopping',poi:'Shopping Marechal Rondon',name:'Shopping Marechal Rondon',district:'Canoas',category:'Comércio',note:'Polo comercial junto à região do Capão do Corvo.'},
  {id:'tacas',poi:'Monumento · Taças Corsan',name:'Taças da Corsan',district:'Centro',category:'Patrimônio',note:'Referência da paisagem e do abastecimento urbano.'},
  {id:'portico',poi:'Monumento · Pórtico de Canoas',name:'Pórtico de Canoas',district:'Canoas',category:'Patrimônio',note:'Marco urbano no acesso pela BR-116.'},
  {id:'centrocivico',poi:'Prefeitura Municipal de Canoas',name:'Centro Cívico',district:'Centro',category:'Patrimônio',note:'Reconhecimento do entorno público; não há missão de combate ou narrativa sobre autoridades reais.'}

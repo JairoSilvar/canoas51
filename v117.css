@@ -1,0 +1,72 @@
+/* Canoas 51 v10.17 — menu, eventos e carregamento novos.
+   Ideias de layout pesquisadas em menus de jogos de corrida: poucas escolhas grandes na tela inicial,
+   o carro em destaque, progresso do jogador no canto e botões principais ao alcance do polegar no celular. */
+
+/* ---------- tela inicial ---------- */
+#home{background:linear-gradient(95deg,rgba(6,8,14,.96) 0 30%,rgba(6,8,14,.55) 48%,rgba(6,8,14,.05) 72%)!important;align-content:center}
+#home>div:first-child{padding-left:max(28px,env(safe-area-inset-left));max-width:460px}
+#home .logo{display:flex;gap:.22em;align-items:baseline;font-size:clamp(34px,5vw,58px)!important;line-height:.9!important;letter-spacing:.01em}
+#home .logo #brandT{color:var(--acc,#3be8b0);text-shadow:0 0 24px rgba(59,232,176,.35)}
+#home .sub{letter-spacing:.32em;font-size:11px;opacity:.75;margin-top:6px}
+#home .hmenu{width:min(430px,92vw)!important;gap:9px!important;margin-top:16px!important}
+#home .mtile{border-radius:12px!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .15s,box-shadow .15s,border-color .15s}
+#home .mtile:hover,#home .mtile:focus-visible{transform:translateX(4px);border-color:rgba(255,255,255,.4)}
+#home #mFree.mtile.big{box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.18) inset}
+#home #mRace{background:linear-gradient(90deg,rgba(8,10,18,.92) 0 46%,rgba(8,10,18,.35)),url('assets/ui117/t_noite_centro.jpg') right center/cover!important;min-height:78px}
+#home .mrow{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}
+#home .msm{border-radius:11px!important;position:relative;padding-left:40px!important;text-align:left}
+#home .msm::before{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:18px;opacity:.9}
+#home .msm[data-open=garage]::before{content:'🚗'}
+#home .msm[data-open=settings]::before{content:'⚙'}
+#home .msm[data-open=credits]::before{content:'ⓘ'}
+/* progresso do jogador no canto de cima, longe dos botões */
+#home #careerStrip{position:fixed!important;top:max(14px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));width:min(300px,40vw);margin:0!important;z-index:3;background:rgba(8,10,18,.72);border:1px solid rgba(255,255,255,.16);border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* atalhos numa linha só, deslizando para o lado */
+#home .mchips{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-bottom:2px;margin-top:2px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+#home .mchips::-webkit-scrollbar{display:none}
+#home .mchip{flex:0 0 auto;white-space:nowrap}
+#home .note{opacity:.55}
+.carTag{text-shadow:0 2px 14px rgba(0,0,0,.8)}
+
+/* ---------- eventos: cada modo com imagem do próprio jogo ---------- */
+#evCards .card{position:relative;overflow:hidden;background-size:cover!important;background-position:center!important;min-height:178px;padding-top:64px!important}
+#evCards .card[data-m115]{background-image:linear-gradient(180deg,rgba(8,10,18,.05),rgba(8,10,18,.55) 38%,rgba(8,10,18,.94) 72%),var(--img117)!important}
+#evCards .card[data-m115="0"]{--img117:url('assets/ui117/t_tarde_centro.jpg')}
+#evCards .card[data-m115="1"]{--img117:url('assets/ui117/t_noite_centro.jpg')}
+#evCards .card[data-m115="2"]{--img117:url('assets/ui117/t_elim_noite.jpg')}
+#evCards .card[data-m115="3"]{--img117:url('assets/ui117/t_bairro_dia.jpg')}
+#evCards .card[data-m115="4"]{--img117:url('assets/ui117/t_drift_tarde.jpg')}
+#evCards .card[data-m115="5"]{--img117:url('assets/ui117/t_rio_tarde.jpg')}
+#evCards .card .tag{display:inline-block;background:rgba(8,10,18,.7);border-radius:6px;padding:2px 7px}
+#evCards .card.sel{box-shadow:0 0 0 2px var(--acc2,#ffb02e),0 14px 30px rgba(0,0,0,.45)}
+
+/* ---------- carregamento ---------- */
+#load{background:linear-gradient(180deg,rgba(6,8,14,.1),rgba(6,8,14,.35) 45%,rgba(6,8,14,.92) 85%),url('assets/ui117/noite_centro.jpg') center/cover #0a0b12!important;place-items:end start!important;text-align:left!important}
+#load>div{padding:0 max(32px,env(safe-area-inset-left)) max(34px,env(safe-area-inset-bottom));width:min(720px,92vw)}
+#load .ttl{font-size:clamp(34px,6vw,64px)!important}
+#load #loadT{opacity:.85!important;font-size:14px}
+#load .boot87-line{margin-left:0!important;width:min(520px,80vw)!important}
+#tip117{margin-top:12px;font-size:13px;opacity:.75;max-width:560px;min-height:2.6em}
+#tip117 b{color:var(--acc,#3be8b0)}
+
+/* ---------- celular deitado (pouca altura) ---------- */
+@media (max-height:520px){
+ #home>div:first-child{max-width:min(400px,52vw);padding-left:max(16px,env(safe-area-inset-left))}
+ #home .logo{font-size:28px!important}
+ #home .sub{display:none}
+ #home .hmenu{gap:6px!important;margin-top:8px!important;width:min(400px,52vw)!important}
+ #home #mFree.mtile.big{padding:9px 14px!important}
+ #home #mFree small,#home #mRace small{display:none}
+ #home #mRace{min-height:46px;padding:8px 14px!important}
+ #home .msm{padding:7px 8px 7px 34px!important}
+ #home .msm small{display:none}
+ #home .msm::before{left:9px;font-size:15px}
+ #home #careerStrip{width:min(230px,34vw);padding:6px 10px!important}
+ #home .note{display:none}
+ #home .mchip{font-size:11px;padding:5px 9px}
+ #evCards .card{min-height:150px}
+ #load>div{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+ #load .ttl{font-size:34px!important}
+ #tip117{font-size:12px;margin-top:6px}
+}
+:root.touch #home .note{display:none}
